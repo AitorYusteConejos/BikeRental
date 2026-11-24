@@ -35,4 +35,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Booking::class);
     }
+
+    public function bikes()
+    {
+        return $this->belogsToMany(Bikes::class, 'bookings')
+                    ->whitPivot('star_time', 'end_time')
+                    ->whitTimeStamps();
+    }
 }

@@ -22,4 +22,11 @@ class Bike extends Model
     {
         return $this->hasMany(Booking::class);
     }
+
+    public function users()
+    {
+        return $this->belogsToMany(User::class, 'bookings')
+                    ->whitPivot('star_time', 'end_time')
+                    ->whitTimeStamps();
+    }
 }
