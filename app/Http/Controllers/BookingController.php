@@ -75,7 +75,9 @@ class BookingController extends Controller
         if ($booking->user_id !== Auth::id()) {
             abort(403, 'No tienes permiso para ver esta reserva.');
         }
+        
         $booking->load('bike');
+
         return view('bookings.show', compact('booking'));
     }
 
